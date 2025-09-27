@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>16 DE ABRIL: CUANDO LA TIERRA SE QUEBRÓ | Ecuador 2016</title>
+    <meta name="description" content="Experiencia interactiva cinematográfica del terremoto de magnitud 7.8 que devastó Ecuador">
+    
+     Fonts 
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Bebas+Neue&family=Anton&display=swap" rel="stylesheet">
+    
+     External Libraries 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     Loading Screen 
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <h1>16 DE ABRIL</h1>
+                <div class="loading-subtitle">CARGANDO EXPERIENCIA...</div>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+        </div>
+    </div>
+
+     Background Video 
+    <video class="background-video" autoplay muted loop playsinline>
+        <source src="video/earthquake-bg.mp4" type="video/mp4">
+    </video>
+    
+     Progress HUD 
+    <div class="progress-hud" id="progressHUD">
+        <div class="hud-bar">
+            <div class="hud-progress" id="hudProgress"></div>
+        </div>
+        <div class="hud-text">PROGRESO DE MISIÓN</div>
+    </div>
+    
+     Navigation HUD 
+    <nav class="nav-hud" id="navHUD">
+        <div class="nav-item active" data-mission="0">
+            <div class="nav-icon">🎯</div>
+            <div class="nav-label">INICIO</div>
+        </div>
+        <div class="nav-item" data-mission="1">
+            <div class="nav-icon">🌍</div>
+            <div class="nav-label">CONTEXTO</div>
+        </div>
+        <div class="nav-item" data-mission="2">
+            <div class="nav-icon">💀</div>
+            <div class="nav-label">IMPACTO</div>
+        </div>
+        <div class="nav-item" data-mission="3">
+            <div class="nav-icon">🗺️</div>
+            <div class="nav-label">MAPA</div>
+        </div>
+        <div class="nav-item" data-mission="4">
+            <div class="nav-icon">🚁</div>
+            <div class="nav-label">RESCATE</div>
+        </div>
+        <div class="nav-item" data-mission="5">
+            <div class="nav-icon">🏗️</div>
+            <div class="nav-label">FUTURO</div>
+        </div>
+        <div class="nav-item" data-mission="6">
+            <div class="nav-icon">📚</div>
+            <div class="nav-label">FUENTES</div>
+        </div>
+    </nav>
+
+     MISIÓN 1: EL EVENTO 
+    <section class="mission intro-mission" id="mission-0">
+        <div class="mission-overlay"></div>
+        <div class="container">
+            <div class="mission-header">
+                <div class="mission-number">MISIÓN 01</div>
+                <h1 class="mission-title">
+                    <span class="title-line">16 DE ABRIL</span>
+                    <span class="title-line highlight">CUANDO LA TIERRA</span>
+                    <span class="title-line neon">SE QUEBRÓ</span>
+                </h1>
+                <div class="mission-subtitle">
+                    MAGNITUD 7.8 • 18:58:37 • PEDERNALES, ECUADOR
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💀</div>
+                    <div class="stat-number" data-target="673">0</div>
+                    <div class="stat-label">VÍCTIMAS FATALES</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏥</div>
+                    <div class="stat-number" data-target="6274">0</div>
+                    <div class="stat-label">HERIDOS</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏠</div>
+                    <div class="stat-number" data-target="28775">0</div>
+                    <div class="stat-label">DESPLAZADOS</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-number" data-target="3344">0</div>
+                    <div class="stat-label">MILLONES USD PERDIDOS</div>
+                </div>
+            </div>
+
+            <div class="intro-map-container">
+                <div id="introMap" class="cinematic-map"></div>
+                <div class="map-overlay-text">
+                    <h3>EPICENTRO LOCALIZADO</h3>
+                    <p>27 KM AL SURESTE DE MUISNE</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-prompt">
+            <div class="scroll-icon">⬇</div>
+            <div class="scroll-text">CONTINUAR MISIÓN</div>
+        </div>
+    </section>
+
+     MISIÓN 2: CONTEXTO GEOLÓGICO 
+    <section class="mission context-mission" id="mission-1">
+        <div class="mission-overlay"></div>
+        <div class="container">
+            <div class="mission-header">
+                <div class="mission-number">MISIÓN 02</div>
+                <h2 class="mission-title">ZONA DE PELIGRO SÍSMICO</h2>
+                <div class="mission-subtitle">
+                    ECUADOR EN EL ANILLO DE FUEGO DEL PACÍFICO
+                </div>
+            </div>
+
+            <div class="content-split">
+                <div class="content-left">
+                    <div class="info-panel">
+                        <h3>PLACAS TECTÓNICAS EN COLISIÓN</h3>
+                        <p>La placa oceánica de Nazca se desliza bajo la placa continental Sudamericana a una velocidad de 6-7 cm por año, generando una zona de subducción altamente activa.</p>
+                        
+                        <div class="danger-alert">
+                            <div class="alert-icon">⚠️</div>
+                            <div class="alert-text">
+                                <strong>ZONA DE ALTO RIESGO</strong><br>
+                                Ecuador registra más de 200 sismos mensuales
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="seismic-data" id="seismicHistory">
+                        <h4>HISTORIAL SÍSMICO RECIENTE</h4>
+                        <div class="timeline-viz"></div>
+                    </div>
+                </div>
+                
+                <div class="content-right">
+                    <div id="tectonicViz" class="tectonic-visualization"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     MISIÓN 3: IMPACTO HUMANO 
+    <section class="mission impact-mission" id="mission-2">
+        <div class="mission-overlay"></div>
+        <div class="container">
+            <div class="mission-header">
+                <div class="mission-number">MISIÓN 03</div>
+                <h2 class="mission-title">EL COSTO HUMANO</h2>
+                <div class="mission-subtitle">
+                    MÁS ALLÁ DE LOS NÚMEROS: VIDAS DESTRUIDAS
+                </div>
+            </div>
+
+            <div class="impact-dashboard">
+                <div class="main-counter">
+                    <div class="counter-display">
+                        <span class="counter-number" id="mainCounter">0</span>
+                        <span class="counter-label">VIDAS PERDIDAS</span>
+                    </div>
+                    <div class="counter-subtitle">Cada número representa una familia destruida</div>
+                </div>
+
+                <div class="impact-charts">
+                    <div class="chart-container">
+                        <h4>DAÑO POR PROVINCIA</h4>
+                        <div id="provincesChart" class="interactive-chart"></div>
+                    </div>
+                    <div class="chart-container">
+                        <h4>INFRAESTRUCTURA COLAPSADA</h4>
+                        <div id="infrastructureChart" class="interactive-chart"></div>
+                    </div>
+                </div>
+
+                <div class="casualties-breakdown" id="casualtiesData">
+                     Data loaded from CSV 
+                </div>
+            </div>
+        </div>
+    </section>
+
+     MISIÓN 4: MAPA TÁCTICO 
+    <section class="mission map-mission" id="mission-3">
+        <div class="mission-overlay"></div>
+        <div class="container">
+            <div class="mission-header">
+                <div class="mission-number">MISIÓN 04</div>
+                <h2 class="mission-title">MAPA TÁCTICO DE DEVASTACIÓN</h2>
+                <div class="mission-subtitle">
+                    ANÁLISIS GEOESPACIAL DEL IMPACTO
+                </div>
+            </div>
+
+            <div class="tactical-interface">
+                <div class="map-controls">
+                    <div class="control-panel">
+                        <h4>FILTROS DE VISUALIZACIÓN</h4>
+                        <div class="control-group">
+                            <button class="control-btn active" data-layer="casualties">VÍCTIMAS</button>
+                            <button class="control-btn" data-layer="infrastructure">INFRAESTRUCTURA</button>
+                            <button class="control-btn" data-layer="aid">CENTROS DE AYUDA</button>
+                        </div>
+                    </div>
+                    
+                    <div class="legend-panel">
+                        <h4>LEYENDA TÁCTICA</h4>
+                        <div class="legend-items">
+                            <div class="legend-item">
+                                <div class="legend-marker severe"></div>
+                                <span>DAÑO SEVERO</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-marker moderate"></div>
+                                <span>DAÑO MODERADO</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-marker light"></div>
+                                <span>DAÑO LEVE</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-marker epicenter"></div>
+                                <span>EPICENTRO</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tactical-map">
+                    <div id="tacticalMap" class="full-map"></div>
+                    <div class="map-hud">
+                        <div class="hud-info" id="mapInfo">
+                            <div class="info-title">SELECCIONA UNA ZONA</div>
+                            <div class="info-content">Haz clic en el mapa para obtener información detallada</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     MISIÓN 5: OPERACIÓN RESCATE 
+    <section class="mission rescue-mission" id="mission-4">
+        <div class="mission-overlay"></div>
+        <div class="container">
+            <div class="mission-header">
+                <div class="mission-number">MISIÓN 05</div>
+                <h2 class="mission-title">OPERACIÓN RESCATE</h2>
+                <div class="mission-subtitle">
+                    RESPUESTA HUMANITARIA INTERNACIONAL
+                </div>
+            </div>
+
+            <div class="rescue-timeline">
+                <div class="timeline-header">
+                    <h3>CRONOLOGÍA DE LA RESPUESTA</h3>
+                    <div class="timeline-controls">
+                        <button class="timeline-btn" id="playTimeline">▶ REPRODUCIR</button>
+                        <button class="timeline-btn" id="resetTimeline">⏹ REINICIAR</button>
+                    </div>
+                </div>
+                
+                <div id="rescueTimeline" class="cinematic-timeline"></div>
+            </div>
+
+            <div class="aid-statistics">
+                <div class="aid-grid">
+                    <div class="aid-card">
+                        <div class="aid-icon">🌍</div>
+                        <div class="aid-number" data-target="35">0</div>
+                        <div class="aid-label">PAÍSES COLABORADORES</div>
+                    </div>
+                    <div class="aid-card">
+                        <div class="aid-icon">🚁</div>
+                        <div class="aid-number" data-target="15">0</div>
+                        <div class="aid-label">EQUIPOS DE RESCATE</div>
+                    </div>
+                    <div class="aid-card">
+                        <div class="aid-icon">🏥</div>
+                        <div class="aid-number" data-target="450">0</div>
+                        <div class="aid-label">PERSONAL MÉDICO</div>
+                    </div>
+                    <div class="aid-card">
+                        <div class="aid-icon">💰</div>
+                        <div class="aid-number" data-target="400">0</div>
+                        <div class="aid-label">MILLONES USD AYUDA</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     MISIÓN 6: RECONSTRUCCIÓN 
+    <section class="mission future-mission" id="mission-5">
+        <div class="mission-overlay"></div>
+        <div class="container">
+            <div class="mission-header">
+                <div class="mission-number">MISIÓN 06</div>
+                <h2 class="mission-title">PROTOCOLO DE RECONSTRUCCIÓN</h2>
+                <div class="mission-subtitle">
+                    LECCIONES APRENDIDAS Y PREPARACIÓN FUTURA
+                </div>
+            </div>
+
+            <div class="reconstruction-grid">
+                <div class="protocol-card">
+                    <div class="protocol-icon">🏗️</div>
+                    <h3>CÓDIGOS ANTISÍSMICOS</h3>
+                    <p>Implementación de nuevas normas de construcción con estándares internacionales más estrictos.</p>
+                    <div class="protocol-status">IMPLEMENTADO</div>
+                </div>
+                
+                <div class="protocol-card">
+                    <div class="protocol-icon">📡</div>
+                    <h3>SISTEMA DE ALERTA</h3>
+                    <p>Red de monitoreo sísmico en tiempo real con capacidad de alerta temprana a la población.</p>
+                    <div class="protocol-status">ACTIVO</div>
+                </div>
+                
+                <div class="protocol-card">
+                    <div class="protocol-icon">🎓</div>
+                    <h3>EDUCACIÓN PREVENTIVA</h3>
+                    <p>Programas educativos obligatorios sobre preparación ante desastres naturales.</p>
+                    <div class="protocol-status">EN PROGRESO</div>
+                </div>
+                
+                <div class="protocol-card">
+                    <div class="protocol-icon">🤝</div>
+                    <h3>COORDINACIÓN INSTITUCIONAL</h3>
+                    <p>Protocolos mejorados de respuesta interinstitucional y cooperación internacional.</p>
+                    <div class="protocol-status">OPTIMIZADO</div>
+                </div>
+            </div>
+
+            <div class="memorial-section">
+                <div class="memorial-content">
+                    <h3>EN MEMORIA</h3>
+                    <p class="memorial-text">
+                        "No podemos predecir cuándo ocurrirá el próximo terremoto, 
+                        pero sí podemos estar preparados para enfrentarlo."
+                    </p>
+                    <div class="memorial-dedication">
+                        En honor a las 673 personas que perdieron la vida<br>
+                        y a las miles de familias que perdieron todo el 16 de abril de 2016.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     MISIÓN 7: FUENTES Y CRÉDITOS 
+    <section class="mission sources-mission" id="mission-6">
+        <div class="mission-overlay"></div>
+        <div class="container">
+            <div class="mission-header">
+                <div class="mission-number">CRÉDITOS</div>
+                <h2 class="mission-title">FUENTES OFICIALES</h2>
+                <div class="mission-subtitle">
+                    DATOS VERIFICADOS Y RECURSOS ADICIONALES
+                </div>
+            </div>
+
+            <div class="sources-grid">
+                <div class="source-category">
+                    <h3>INSTITUCIONES GUBERNAMENTALES</h3>
+                    <div class="source-links">
+                        <a href="https://www.igepn.edu.ec/" target="_blank" class="source-link">
+                            <div class="source-icon">🌍</div>
+                            <div class="source-info">
+                                <div class="source-title">Instituto Geofísico del Ecuador</div>
+                                <div class="source-desc">Datos sísmicos oficiales y monitoreo</div>
+                            </div>
+                            <div class="source-arrow">→</div>
+                        </a>
+                        
+                        <a href="https://www.gestionderiesgos.gob.ec/" target="_blank" class="source-link">
+                            <div class="source-icon">🚨</div>
+                            <div class="source-info">
+                                <div class="source-title">Servicio Nacional de Gestión de Riesgos</div>
+                                <div class="source-desc">Estadísticas de emergencia y respuesta</div>
+                            </div>
+                            <div class="source-arrow">→</div>
+                        </a>
+                        
+                        <a href="https://www.ecuadorencifras.gob.ec/" target="_blank" class="source-link">
+                            <div class="source-icon">📊</div>
+                            <div class="source-info">
+                                <div class="source-title">Instituto Nacional de Estadística</div>
+                                <div class="source-desc">Censos y datos demográficos</div>
+                            </div>
+                            <div class="source-arrow">→</div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="source-category">
+                    <h3>ORGANIZACIONES INTERNACIONALES</h3>
+                    <div class="source-links">
+                        <a href="https://data.humdata.org/" target="_blank" class="source-link">
+                            <div class="source-icon">🌐</div>
+                            <div class="source-info">
+                                <div class="source-title">Humanitarian Data Exchange</div>
+                                <div class="source-desc">Datos humanitarios globales</div>
+                            </div>
+                            <div class="source-arrow">→</div>
+                        </a>
+                        
+                        <a href="https://www.emdat.be/" target="_blank" class="source-link">
+                            <div class="source-icon">💾</div>
+                            <div class="source-info">
+                                <div class="source-title">EM-DAT Disaster Database</div>
+                                <div class="source-desc">Base de datos global de desastres</div>
+                            </div>
+                            <div class="source-arrow">→</div>
+                        </a>
+                        
+                        <a href="https://www.worldbank.org/" target="_blank" class="source-link">
+                            <div class="source-icon">🏦</div>
+                            <div class="source-info">
+                                <div class="source-title">Banco Mundial</div>
+                                <div class="source-desc">Análisis económico y reconstrucción</div>
+                            </div>
+                            <div class="source-arrow">→</div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="source-category">
+                    <h3>RECURSOS ACADÉMICOS</h3>
+                    <div class="source-links">
+                        <a href="https://es.wikipedia.org/wiki/Terremoto_de_Ecuador_de_2016" target="_blank" class="source-link">
+                            <div class="source-icon">📚</div>
+                            <div class="source-info">
+                                <div class="source-title">Wikipedia - Terremoto Ecuador 2016</div>
+                                <div class="source-desc">Información general y cronología</div>
+                            </div>
+                            <div class="source-arrow">→</div>
+                        </a>
+                        
+                        <a href="https://earthquake.usgs.gov/" target="_blank" class="source-link">
+                            <div class="source-icon">🔬</div>
+                            <div class="source-info">
+                                <div class="source-title">USGS Earthquake Hazards</div>
+                                <div class="source-desc">Datos sísmicos internacionales</div>
+                            </div>
+                            <div class="source-arrow">→</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="methodology-section">
+                <h3>METODOLOGÍA Y VISUALIZACIÓN</h3>
+                <p>
+                    Este proyecto utiliza datos oficiales de múltiples fuentes gubernamentales e internacionales. 
+                    Las visualizaciones han sido creadas con D3.js, Leaflet.js y GSAP para proporcionar una 
+                    experiencia interactiva y educativa sobre este evento histórico.
+                </p>
+                <div class="tech-credits">
+                    <span>Desarrollado con:</span>
+                    <div class="tech-tags">
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">D3.js</span>
+                        <span class="tech-tag">GSAP</span>
+                        <span class="tech-tag">Leaflet.js</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="main.js"></script>
+</body>
+</html>

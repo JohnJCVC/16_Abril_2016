@@ -1,0 +1,7 @@
+date,event,type,amount,description
+2016-04-16 18:58,Terremoto magnitud 7.8,disaster,0,Evento principal
+2016-04-16 20:00,Estado de excepción,government,0,Declaración presidencial
+2016-04-17 06:00,Primeros equipos de rescate,rescue,15,Equipos internacionales
+2016-04-18 12:00,Ayuda internacional,aid,400,Millones USD
+2016-04-20 08:00,Albergues temporales,shelter,500,Centros establecidos
+2016-04-25 10:00,Plan de reconstrucción,reconstruction,3344,Millones USD presupuesto

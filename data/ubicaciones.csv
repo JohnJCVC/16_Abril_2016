@@ -1,0 +1,13 @@
+city,province,lat,lng,casualties,damage_level,population
+Pedernales,Manabí,-0.071,-80.058,58,severe,57000
+Portoviejo,Manabí,-1.056,-80.454,15,severe,280000
+Manta,Manabí,-0.962,-80.712,7,severe,230000
+Chone,Manabí,-0.694,-80.094,12,severe,117000
+Bahía de Caráquez,Manabí,-0.596,-80.423,3,moderate,20000
+Esmeraldas,Esmeraldas,0.959,-79.652,311,severe,190000
+Muisne,Esmeraldas,0.600,-80.025,45,severe,28000
+Atacames,Esmeraldas,0.867,-79.850,8,moderate,21000
+Guayaquil,Guayas,-2.170,-79.922,8,moderate,2700000
+Playas,Guayas,-2.628,-80.388,2,light,41000
+Santo Domingo,Santo Domingo de los Tsáchilas,-0.250,-79.175,3,light,270000
+Quevedo,Los Ríos,-1.028,-79.463,2,light,173000

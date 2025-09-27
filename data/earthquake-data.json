@@ -1,0 +1,128 @@
+{
+  "event": {
+    "date": "2016-04-16",
+    "time": "18:58:37",
+    "magnitude": 7.8,
+    "depth": 20,
+    "epicenter": {
+      "latitude": -0.371,
+      "longitude": -79.940,
+      "location": "27 km SSE of Muisne, Ecuador"
+    }
+  },
+  "casualties": {
+    "deaths": 673,
+    "injured": 6274,
+    "missing": 6,
+    "displaced": 28775
+  },
+  "provinces_affected": [
+    {
+      "name": "Manabí",
+      "deaths": 344,
+      "injured": 2608,
+      "damage_level": "severe",
+      "most_affected_cities": ["Pedernales", "Portoviejo", "Manta", "Chone"]
+    },
+    {
+      "name": "Esmeraldas",
+      "deaths": 311,
+      "injured": 2977,
+      "damage_level": "severe",
+      "most_affected_cities": ["Esmeraldas", "Muisne", "Atacames"]
+    },
+    {
+      "name": "Guayas",
+      "deaths": 11,
+      "injured": 588,
+      "damage_level": "moderate",
+      "most_affected_cities": ["Guayaquil", "Playas"]
+    },
+    {
+      "name": "Los Ríos",
+      "deaths": 4,
+      "injured": 45,
+      "damage_level": "light",
+      "most_affected_cities": ["Babahoyo", "Quevedo"]
+    },
+    {
+      "name": "Santo Domingo de los Tsáchilas",
+      "deaths": 3,
+      "injured": 56,
+      "damage_level": "light",
+      "most_affected_cities": ["Santo Domingo"]
+    }
+  ],
+  "infrastructure_damage": {
+    "housing": {
+      "destroyed": 1107,
+      "damaged": 808,
+      "uninhabitable": 6962
+    },
+    "education": {
+      "schools_destroyed": 44,
+      "schools_damaged": 766,
+      "students_affected": 120000
+    },
+    "health": {
+      "hospitals_destroyed": 15,
+      "hospitals_damaged": 42,
+      "health_centers_affected": 57
+    },
+    "roads": {
+      "bridges_destroyed": 35,
+      "roads_damaged": 89,
+      "airports_affected": 3
+    }
+  },
+  "economic_impact": {
+    "total_losses_usd": 3344000000,
+    "reconstruction_cost_usd": 3344000000,
+    "gdp_impact_percent": 3.0,
+    "jobs_lost": 720000
+  },
+  "international_aid": {
+    "countries_assisted": 35,
+    "total_aid_usd": 400000000,
+    "rescue_teams": 15,
+    "medical_personnel": 450
+  },
+  "timeline": [
+    {
+      "date": "2016-04-16 18:58",
+      "event": "Terremoto magnitud 7.8",
+      "type": "disaster",
+      "description": "Sismo principal con epicentro cerca de Pedernales"
+    },
+    {
+      "date": "2016-04-16 20:00",
+      "event": "Estado de excepción",
+      "type": "government",
+      "description": "Presidente Correa declara estado de excepción nacional"
+    },
+    {
+      "date": "2016-04-17 06:00",
+      "event": "Primeros equipos de rescate",
+      "type": "rescue",
+      "description": "Llegada de equipos de rescate nacionales e internacionales"
+    },
+    {
+      "date": "2016-04-18 12:00",
+      "event": "Ayuda internacional",
+      "type": "aid",
+      "description": "Inicio de llegada de ayuda humanitaria internacional"
+    },
+    {
+      "date": "2016-04-20 08:00",
+      "event": "Albergues temporales",
+      "type": "shelter",
+      "description": "Establecimiento de 500 albergues temporales"
+    },
+    {
+      "date": "2016-04-25 10:00",
+      "event": "Plan de reconstrucción",
+      "type": "reconstruction",
+      "description": "Presentación del plan nacional de reconstrucción"
+    }
+  ]
+}
